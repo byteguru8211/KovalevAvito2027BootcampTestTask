@@ -100,7 +100,7 @@ tune.py          подбор гиперпараметров по внешней
 blend_check.py   проверка ансамбля с моделью ожидаемого веса
 Dockerfile       контейнеризация решения
 .dockerignore
-submission-top10.txt  упакованный ответ для Stepik
+submission-top10.txt  упакованный ответ для проверяющей системы
 ```
 
 ## Воспроизведение
@@ -129,8 +129,8 @@ docker run --rm -v ./data:/data -v ./out:/out avito-ranker --rounds 2000
 Учтите: контейнеру нужны свободные ядра (LightGBM берёт все) и ~4–6 ГБ RAM;
 без `-v .../out` результат останется внутри контейнера.
 
-Результат — `submission.csv` (`search_id,item_id,score`). Для отправки на Stepik он
-упаковывается штатным скриптом площадки из папки с данными:
+Результат — `submission.csv` (`search_id,item_id,score`). Для передачи в
+проверяющую систему он упаковывается штатным скриптом из папки с датасетом:
 
 ```bash
 python "<папка с датасетом>/pack_submission.py" submission.csv \
