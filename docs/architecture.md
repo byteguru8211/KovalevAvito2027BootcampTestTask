@@ -26,6 +26,7 @@ test.csv.gz ──┘                                   │
 | [ranking/metrics.py](../ranking/metrics.py) | `ndcg_at_10` — воспроизведение метрики проверяющей системы, включая tie-break по `item_id` |
 | [ranking/pipeline.py](../ranking/pipeline.py) | Кеш признаков, временная валидация, выбор числа деревьев, финальное обучение, запись ответа |
 | `run.py` | Точка входа: `--rounds N` (пропуск валидации), `--refresh-features` |
+| `scripts/pack_submission.py` | Упаковка `submission.csv` в текстовый ответ (скрипт из материалов задачи) |
 | `tune.py` | Сравнение конфигураций LambdaMART по внешней метрике |
 | `blend_check.py` | Проверка ансамбля с моделью ожидаемого веса |
 

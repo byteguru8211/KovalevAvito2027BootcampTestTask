@@ -102,6 +102,7 @@ ranking/
   metrics.py     NDCG@10 по правилам площадки
   pipeline.py    кеш признаков, holdout-валидация, финальное обучение, запись ответа
 run.py           точка входа
+scripts/pack_submission.py  упаковка submission.csv в текстовый ответ
 tune.py          подбор гиперпараметров по внешней метрике
 blend_check.py   проверка ансамбля с моделью ожидаемого веса
 Dockerfile       контейнеризация решения
@@ -137,10 +138,10 @@ docker run --rm -v ./data:/data -v ./out:/out avito-ranker --rounds 2000
 без `-v .../out` результат останется внутри контейнера.
 
 Результат — `submission.csv` (`search_id,item_id,score`). Для передачи в
-проверяющую систему он упаковывается штатным скриптом из папки с датасетом:
+проверяющую систему он упаковывается скриптом из репозитория:
 
 ```bash
-python "<папка с датасетом>/pack_submission.py" submission.csv \
+python scripts/pack_submission.py submission.csv \
   --candidates "<папка с датасетом>/test.csv.gz" \
   --output submission-top10.txt
 ```
