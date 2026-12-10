@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+artifacts/
+*.log
+submission.csv
+docs/DS Bootcamp Classic ML + LLM 27w1/
