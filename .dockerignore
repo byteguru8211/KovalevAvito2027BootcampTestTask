@@ -1,0 +1,10 @@
+.git
+__pycache__/
+*.pyc
+docs/
+artifacts/
+*.log
+submission.csv
+submission-top10.txt
+tune.py
+blend_check.py

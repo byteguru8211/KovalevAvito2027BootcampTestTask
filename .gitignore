@@ -2,6 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 artifacts/
+docs/
 *.log
 submission.csv
-docs/DS Bootcamp Classic ML + LLM 27w1/

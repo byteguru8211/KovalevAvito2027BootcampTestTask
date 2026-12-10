@@ -1,14 +1,15 @@
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "docs" / "DS Bootcamp Classic ML + LLM 27w1"
-OUT_DIR = ROOT / "artifacts"
+DATA_DIR = Path(os.environ.get("AVITO_DATA_DIR", ROOT / "docs" / "DS Bootcamp Classic ML + LLM 27w1"))
+OUT_DIR = Path(os.environ.get("AVITO_OUT_DIR", ROOT / "artifacts"))
 
 TRAIN_PATH = DATA_DIR / "train.csv.gz"
 TEST_PATH = DATA_DIR / "test.csv.gz"
 SAMPLE_PATH = DATA_DIR / "sample_submission.csv"
 
-SUBMISSION_PATH = ROOT / "submission.csv"
+SUBMISSION_PATH = Path(os.environ.get("AVITO_SUBMISSION_PATH", ROOT / "submission.csv"))
 PACKED_PATH = ROOT / "submission-top10.txt"
 MODEL_PATH = OUT_DIR / "ranker.txt"
 

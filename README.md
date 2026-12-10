@@ -89,7 +89,8 @@ tie-break по `item_id` (`ranking/metrics.py`, сверена с наивной
 
 ```
 ranking/
-  config.py      пути, гиперпараметры, константы
+  config.py      пути (переопределяются через AVITO_DATA_DIR / AVITO_OUT_DIR /
+                 AVITO_SUBMISSION_PATH), гиперпараметры, константы
   features.py    инженерия признаков (текст, группы выдач, рыночные)
   model.py       группировка списков и обёртка обучения LightGBM
   metrics.py     NDCG@10 по правилам площадки
@@ -97,11 +98,14 @@ ranking/
 run.py           точка входа
 tune.py          подбор гиперпараметров по внешней метрике
 blend_check.py   проверка ансамбля с моделью ожидаемого веса
-docs/ТЗ.docx     условие задачи
+Dockerfile       контейнеризация решения
+.dockerignore
 submission-top10.txt  упакованный ответ для Stepik
 ```
 
 ## Воспроизведение
+
+Локально:
 
 ```bash
 pip install -r requirements.txt
@@ -112,15 +116,27 @@ python run.py
 `artifacts/features.pkl` (пересчёт — `--refresh-features`). Число деревьев можно
 зафиксировать без валидации: `python run.py --rounds 2000`.
 
-Результат — `submission.csv` (`search_id,item_id,score`). Для отправки на Stepik он
-упаковывается штатным скриптом площадки:
+В Docker (данные монтируются томом, результат — в `/out`):
 
 ```bash
-python "docs/DS Bootcamp Classic ML + LLM 27w1/pack_submission.py" submission.csv \
-  --candidates "docs/DS Bootcamp Classic ML + LLM 27w1/test.csv.gz" \
+docker build -t avito-ranker .
+docker run --rm -v /путь/к/датасету:/data -v /путь/к/выходу:/out avito-ranker
+# необязательные флаги точки входа передаются как обычно:
+docker run --rm -v ./data:/data -v ./out:/out avito-ranker --rounds 2000
+```
+
+Требования к папке данных: `train.csv.gz`, `test.csv.gz`, `sample_submission.csv`.
+Учтите: контейнеру нужны свободные ядра (LightGBM берёт все) и ~4–6 ГБ RAM;
+без `-v .../out` результат останется внутри контейнера.
+
+Результат — `submission.csv` (`search_id,item_id,score`). Для отправки на Stepik он
+упаковывается штатным скриптом площадки из папки с данными:
+
+```bash
+python "<папка с датасетом>/pack_submission.py" submission.csv \
+  --candidates "<папка с датасетом>/test.csv.gz" \
   --output submission-top10.txt
 ```
 
-Данные в репозиторий не коммитятся (индивидуальный набор); папка
-`docs/DS Bootcamp Classic ML + LLM 27w1/` должна содержать `train.csv.gz`,
-`test.csv.gz` и `sample_submission.csv`.
+Датасет и условие задачи в репозиторий не коммитятся (набор индивидуальный):
+папка `docs/` целиком исключена через `.gitignore`.
